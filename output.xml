@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.7 on win32)" generated="2025-09-03T20:47:50.516227" rpa="false" schemaversion="5">
+<suite id="s1" name="Login Test" source="D:\task19\tests\login_test.robot">
+<kw name="Open Browser To Login Page" owner="login_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-03T20:47:50.953903" level="INFO">Opening browser 'Chrome' to base url 'https://robotsparebinindustries.com/'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-03T20:47:50.953363" elapsed="4.053171"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-03T20:47:55.007260" elapsed="1.188213"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>id:username</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-09-03T20:47:56.195769" elapsed="0.051263"/>
+</kw>
+<status status="PASS" start="2025-09-03T20:47:50.951874" elapsed="5.296661"/>
+</kw>
+<test id="s1-t1" name="Verify Successful Login Functionality" line="17">
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-09-03T20:47:56.484714" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="Post_Login_img.png"&gt;&lt;img src="Post_Login_img.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>Post_Login_img.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-09-03T20:47:56.251991" elapsed="0.232924"/>
+</kw>
+<kw name="Login With Valid Credentials" owner="login_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-03T20:47:56.486757" level="INFO">Typing text 'maria' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T20:47:56.486262" elapsed="0.246890"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-03T20:47:56.733934" level="INFO">Typing text 'thoushallnotpass' into text field 'id:password'.</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T20:47:56.733450" elapsed="0.291403"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-03T20:47:57.025822" level="INFO">Clicking button 'xpath=//button[@class='btn btn-primary']'.</msg>
+<arg>xpath=//button[@class='btn btn-primary']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T20:47:57.025214" elapsed="0.170570"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>//span[@class='username']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-09-03T20:47:57.197134" elapsed="1.559902"/>
+</kw>
+<arg>${USERNAME}</arg>
+<arg>${PASSWORD}</arg>
+<status status="PASS" start="2025-09-03T20:47:56.485510" elapsed="2.271758"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-09-03T20:47:59.025229" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="After_Login_img.png"&gt;&lt;img src="After_Login_img.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>After_Login_img.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-09-03T20:47:58.757712" elapsed="0.267643"/>
+</kw>
+<kw name="Verify Login Successful" owner="login_keywords">
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-03T20:47:59.026745" level="INFO">Verifying element '//span[@class='username']' contains exact text 'maria'.</msg>
+<arg>//span[@class='username']</arg>
+<arg>${USERNAME}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2025-09-03T20:47:59.026283" elapsed="0.032477"/>
+</kw>
+<status status="PASS" start="2025-09-03T20:47:59.025746" elapsed="0.033171"/>
+</kw>
+<kw name="Logout Of Application" owner="login_keywords">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-03T20:47:59.060412" level="INFO">Clicking button 'id:logout'.</msg>
+<arg>id:logout</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-03T20:47:59.060071" elapsed="0.161017"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>xpath=//button[@class='btn btn-primary']</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2025-09-03T20:47:59.221351" elapsed="0.012592"/>
+</kw>
+<status status="PASS" start="2025-09-03T20:47:59.059531" elapsed="0.174846"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-09-03T20:47:59.444620" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="post_Logout_img.png"&gt;&lt;img src="post_Logout_img.png" width="800px"&gt;&lt;/a&gt;</msg>
+<arg>post_Logout_img.png</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-09-03T20:47:59.234898" elapsed="0.210071"/>
+</kw>
+<doc>Validates login, verifies username display, and confirms logout.</doc>
+<status status="PASS" start="2025-09-03T20:47:56.249522" elapsed="3.196202"/>
+</test>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-03T20:47:59.449452" elapsed="2.383798"/>
+</kw>
+<status status="PASS" start="2025-09-03T20:47:50.518311" elapsed="11.315239"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Login Test" id="s1" pass="1" fail="0" skip="0">Login Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
